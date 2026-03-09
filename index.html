@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Station | Premium Fast Food</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- GSAP & Vanilla Tilt -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+</head>
+
+<body class="bg-dark text-light overflow-hidden">
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="loader-content">
+            <div class="loader-burger">🍔</div>
+            <h2 class="loader-text font-montserrat">Food Station</h2>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo font-montserrat">
+                Food<span class="text-primary">Station</span>
+            </a>
+
+            <div class="nav-center">
+                <ul class="nav-links font-poppins">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#menu" class="nav-link">Menu</a></li>
+                    <li><a href="#deals" class="nav-link">Deals</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-right">
+                <button id="cart-btn" class="cart-toggle">
+                    <span class="cart-icon">🛒</span>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </button>
+                <button id="mobile-menu-btn" class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="mobile-menu font-poppins">
+            <ul class="mobile-nav-links">
+                <li><a href="#home" class="mobile-link">Home</a></li>
+                <li><a href="#menu" class="mobile-link">Menu</a></li>
+                <li><a href="#deals" class="mobile-link">Deals</a></li>
+                <li><a href="#about" class="mobile-link">About</a></li>
+                <li><a href="#contact" class="mobile-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button id="close-cart" class="close-btn">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Cart items injected via JS -->
+            <div class="empty-cart-msg">Your cart is empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">Rs 0</span>
+            </div>
+            <button id="checkout-btn" class="btn btn-primary btn-block" disabled>Checkout / Order Now</button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero section-padding">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title font-montserrat">
+                        The ultimate <br>
+                        <span class="text-primary">fast food</span> <br>
+                        experience.
+                    </h1>
+                    <p class="hero-subtitle font-poppins">Delicious meals made fresh and delivered hot. Taste the
+                        difference at Food Station.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-animate" onclick="openOrderModal()">Order Now</button>
+                        <a href="#menu" class="btn btn-outline btn-animate">View Menu</a>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="https://www.pngarts.com/files/3/Burger-PNG-Transparent-Image.png"
+                        alt="Delicious 3D Burger" class="hero-img floating-burger">
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="menu section-padding bg-darker">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title font-montserrat">Our <span class="text-primary">Menu</span></h2>
+                    <p class="section-desc font-poppins">Explore our wide variety of mouth-watering categories.</p>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="category-scroll-wrapper">
+                    <div id="category-filters" class="category-filters font-poppins">
+                        <!-- Categories injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Menu Grid -->
+                <div id="menu-grid" class="menu-grid">
+                    <!-- Menu items injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Deals Section -->
+        <section id="deals" class="deals section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title font-montserrat">Hot <span class="text-secondary">Deals</span></h2>
+                </div>
+                <div class="deals-grid" id="deals-grid">
+                    <!-- Deals injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about section-padding bg-darker">
+            <div class="container about-container">
+                <div class="about-image">
+                    <img src="images/logo .jpeg" alt="Food Station Restaurant">
+                </div>
+                <div class="about-content">
+                    <h2 class="section-title font-montserrat">About <span class="text-primary">Food Station</span></h2>
+                    <p class="font-poppins">Located at Main Shahi Road, Rahim Yar Khan, Pakistan, Food Station has been
+                        serving joy in every meal. We pride ourselves on creating the most modern, delicious, and
+                        engaging fast-food experience in the city.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h3>100+</h3>
+                            <p>Menu Items</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>25m</h3>
+                            <p>Fast Delivery</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact section-padding">
+            <div class="container contact-container">
+                <div class="contact-info">
+                    <h2 class="section-title font-montserrat">Get In <span class="text-primary">Touch</span></h2>
+                    <ul class="contact-list font-poppins">
+                        <li>
+                            <span class="icon">📍</span>
+                            <span>Main Shahi Road Rahim Yar Khan Pakistan</span>
+                        </li>
+                        <li>
+                            <span class="icon">📞</span>
+                            <span>03029676767 / 03146716666</span>
+                        </li>
+                        <!-- <li>
+                            <span class="icon">💬</span>
+                            <span>WhatsApp: 03029676767</span>
+                        </li> -->
+                    </ul>
+                </div>
+                <div class="contact-map">
+                    <!-- Google Map Embed -->
+                    <div class="map-placeholder">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3508.8976878706094!2d70.30304907428454!3d28.422343893596754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39375b381533e4b5%3A0xebfe35bdad848e45!2sFood%20Station!5e0!3m2!1sen!2s!4v1773049553313!5m2!1sen!2s"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer bg-darker font-poppins">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#home" class="logo font-montserrat">Food<span class="text-primary">Station</span></a>
+                    <p>The ultimate fast food experience.</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/share/1DbQ7UMigK/" target="_blank" rel="noopener noreferrer" class="social-icon"
+                            aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-icon"
+                            aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://www.instagram.com/food_station_ryk?igsh=MTJsbmt2bHdnOWN4cA==" target="_blank" rel="noopener noreferrer" class="social-icon"
+                            aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/923029676767" target="_blank" rel="noopener noreferrer"
+                            class="social-icon" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#deals">Deals</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Food Station. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Popup Modal -->
+    <div id="order-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <button class="close-modal" aria-label="Close modal">&times;</button>
+            <h2 class="modal-title font-montserrat">Complete Your Order</h2>
+
+            <form id="order-form" class="font-poppins">
+                <div class="form-group">
+                    <label for="customer-name">Full Name *</label>
+                    <input type="text" id="customer-name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="customer-phone">Phone Number *</label>
+                    <input type="tel" id="customer-phone" required placeholder="03XXXXXXXXX">
+                </div>
+
+                <div class="form-group type-selector">
+                    <label>Order Type *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="order-type" value="pickup" checked>
+                            <span class="radio-custom"></span>
+                            Pickup
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="order-type" value="delivery">
+                            <span class="radio-custom"></span>
+                            Delivery
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pickup Message -->
+                <div id="pickup-msg" class="info-box border-secondary">
+                    <p>🕒 Order will be ready in <strong>25-30 minutes</strong>.</p>
+                </div>
+
+                <!-- Delivery Fields -->
+                <div id="delivery-fields" class="delivery-slide" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="address-city">City *</label>
+                            <input type="text" id="address-city" value="Rahim Yar Khan" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="address-town">Town/Colony *</label>
+                            <input type="text" id="address-town">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="address-street">Street</label>
+                            <input type="text" id="address-street">
+                        </div>
+                        <div class="form-group">
+                            <label for="address-house">House Number *</label>
+                            <input type="text" id="address-house">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="address-area">Area/Landmark *</label>
+                        <input type="text" id="address-area">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="special-instructions">Special Instructions</label>
+                    <textarea id="special-instructions" rows="2" placeholder="e.g., Make it extra spicy..."></textarea>
+                </div>
+
+                <div class="order-summary-mini">
+                    <span>Total Amount:</span>
+                    <span id="modal-total" class="text-secondary font-bold">Rs 0</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-animate mt-4">
+                    Confirm Order via WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/923029676767" class="whatsapp-float bg-primary" target="_blank" rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="white" width="35" height="35">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.487-1.761-1.663-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
+    </a>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/order.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
